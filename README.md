@@ -15,10 +15,6 @@ IDS_Data_Collection/
 │   ├── platformio.ini       # PlatformIO configuration
 │   ├── src/                 # Source code
 │   └── README.md            # Project-specific documentation
-├── ESP32_Motion/            # [Future] Motion detection sensors
-├── ESP32_Sound/             # [Future] Audio monitoring
-├── ESP32_Camera/            # [Future] Visual surveillance
-├── ESP32_Multi_Sensor/      # [Future] Multi-sensor integration
 └── docs/                    # Shared documentation
     ├── hardware_guide.md    # Hardware setup guides
     ├── wifi_setup.md        # WiFi configuration
@@ -43,22 +39,9 @@ cd ESP32_Temp
 pio run -t upload
 ```
 
-## 🚀 Planned Projects
+## 🚀 Future Expansion
 
-### ESP32_Motion - Motion Detection
-**Planned Sensors:** PIR sensors, ultrasonic sensors  
-**Use Case:** Perimeter monitoring, room occupancy detection
-
-### ESP32_Sound - Audio Monitoring  
-**Planned Sensors:** Microphone modules, sound level meters  
-**Use Case:** Noise level monitoring, audio pattern detection
-
-### ESP32_Camera - Visual Surveillance
-**Planned Hardware:** ESP32-CAM modules  
-**Use Case:** Image capture, basic computer vision
-
-### ESP32_Multi_Sensor - Integrated System
-**Goal:** Combine multiple sensors into unified monitoring system
+This repository structure is designed to accommodate additional sensor projects as needed. Future projects can be added by creating new folders following the same pattern as ESP32_Temp.
 
 ## 🛠️ Hardware Requirements
 
@@ -148,22 +131,17 @@ Each project supports optional WiFi connectivity:
 - Review `docs/troubleshooting.md`
 - Examine serial monitor output for error messages
 
-## 📈 Future Roadmap
+## 📈 Development Roadmap
 
-### Phase 1: Individual Sensors (Current)
-- ✅ Temperature monitoring
-- 🔄 Motion detection
-- 🔄 Sound monitoring
+### Current Status
+- ✅ **ESP32_Temp**: Complete temperature monitoring system
+- ✅ **Documentation**: Hardware guides and troubleshooting
+- ✅ **Repository Structure**: Ready for expansion
 
-### Phase 2: Integration
-- Multi-sensor data fusion
-- Centralized data logging
-- Web-based monitoring dashboard
-
-### Phase 3: Intelligence
-- Pattern recognition
-- Anomaly detection
-- Alert systems
+### Future Development
+- **Additional Sensors**: Motion, sound, camera modules as needed
+- **Data Integration**: Multi-sensor data fusion when multiple projects exist
+- **Advanced Features**: Pattern recognition and anomaly detection
 
 ## 🤝 Contributing
 
