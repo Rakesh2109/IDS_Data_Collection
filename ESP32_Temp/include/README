@@ -1,0 +1,10 @@
+This directory is intended for project header files.
+
+A header file is a file containing C declarations and macro definitions
+to be shared between several project files. To request the use of a header file
+in your project, include it in the C/C++ source file:
+
+    #include "header.h"
+
+Read more about how to use header files in this project:
+https://docs.platformio.org/page/projectconf/section_projectsrc_dir.html#projectconf-include-dir
