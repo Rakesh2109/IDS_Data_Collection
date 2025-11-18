@@ -11,23 +11,24 @@ This repository contains multiple sensor-based projects designed to collect envi
 ```
 IDS_Data_Collection/
 ├── README.md                          # This file
-├── ESP32_Temp_MCP9808_1/             # Temperature monitoring (Adafruit)
-├── ESP32_MPU6050_2/                  # 6-axis motion detection
-├── ESP32_LSM9DS1_3/                  # 9-axis motion + compass
-├── ESP32_MultiSensor_4/              # Combined Adafruit sensors
-├── SparkFun_Environmental_5/         # Air quality + environmental
-├── SparkFun_Proximity_6/             # Proximity + ambient light
-├── SparkFun_PIR_7/                   # PIR motion detection
-├── ESP32_MultiSensor_SFTP/           # Combined SparkFun sensors
-└── docs/                             # Shared documentation
-    ├── hardware_guide.md             # Hardware setup guides
-    ├── wifi_setup.md                 # WiFi configuration
-    └── troubleshooting.md            # Common issues & solutions
+├── ESP32_Temp/                        # Temperature monitoring (Adafruit MCP9808)
+├── ESP32_MCP9808_AF/                  # Temperature monitoring (Adafruit MCP9808)
+├── ESP32_MPU6050/                     # 6-axis motion detection
+├── ESP32_LSM9DS1_AF/                  # 9-axis motion + compass
+├── ESP32_MultiSensor_AF/              # Combined Adafruit sensors
+├── ESP32_SEN_15219/                   # SparkFun environmental (CCS811 + BME280)
+├── ESP32_SEN_15335/                   # SparkFun PIR motion detection
+├── ESP32_SEN_18345/                   # SparkFun proximity + light
+├── ESP32_MultiSensor_SFTP/            # Combined SparkFun sensors
+└── docs/                              # Shared documentation
+    ├── hardware_guide.md              # Hardware setup guides
+    ├── wifi_setup.md                  # WiFi configuration
+    └── troubleshooting.md             # Common issues & solutions
 ```
 
 ## 🔧 Current Projects
 
-### 1. ESP32_Temp_MCP9808_1 - Temperature Monitoring
+### 1. ESP32_Temp & ESP32_MCP9808_AF - Temperature Monitoring
 **Status:** ✅ Complete  
 **Hardware:** ESP32-S3 Reverse TFT Feather + MCP9808  
 **Features:**
@@ -39,11 +40,11 @@ IDS_Data_Collection/
 
 **Quick Start:**
 ```bash
-cd ESP32_Temp_MCP9808_1
+cd ESP32_MCP9808_AF
 pio run -t upload
 ```
 
-### 2. ESP32_MPU6050_2 - 6-Axis Motion Sensor
+### 2. ESP32_MPU6050 - 6-Axis Motion Sensor
 **Status:** ✅ Complete  
 **Hardware:** ESP32-S3 Reverse TFT Feather + MPU6050  
 **Features:**
@@ -55,11 +56,11 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd ESP32_MPU6050_2
+cd ESP32_MPU6050
 pio run -t upload
 ```
 
-### 3. ESP32_LSM9DS1_3 - 9-Axis Motion + Compass
+### 3. ESP32_LSM9DS1_AF - 9-Axis Motion + Compass
 **Status:** ✅ Complete  
 **Hardware:** ESP32-S3 Reverse TFT Feather + LSM9DS1  
 **Features:**
@@ -72,11 +73,11 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd ESP32_LSM9DS1_3
+cd ESP32_LSM9DS1_AF
 pio run -t upload
 ```
 
-### 4. ESP32_MultiSensor_4 - Combined Adafruit Sensors
+### 4. ESP32_MultiSensor_AF - Combined Adafruit Sensors
 **Status:** ✅ Complete  
 **Hardware:** ESP32-S3 + Qwiic Hub + MCP9808 + MPU6050 + LSM9DS1  
 **Features:**
@@ -88,11 +89,11 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd ESP32_MultiSensor_4
+cd ESP32_MultiSensor_AF
 pio run -t upload
 ```
 
-### 5. SparkFun_Environmental_5 - Air Quality Monitoring
+### 5. ESP32_SEN_15219 - Air Quality Monitoring
 **Status:** ✅ Complete  
 **Hardware:** SparkFun Thing Plus ESP32-S3 + SEN-15219 (CCS811 + BME280)  
 **Features:**
@@ -105,11 +106,11 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd SparkFun_Environmental_5
+cd ESP32_SEN_15219
 pio run -t upload
 ```
 
-### 6. SparkFun_Proximity_6 - Proximity & Light Detection
+### 6. ESP32_SEN_18345 - Proximity & Light Detection
 **Status:** ✅ Complete  
 **Hardware:** SparkFun Thing Plus ESP32-S3 + SEN-18345 (VCNL4040)  
 **Features:**
@@ -122,11 +123,11 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd SparkFun_Proximity_6
+cd ESP32_SEN_18345
 pio run -t upload
 ```
 
-### 7. SparkFun_PIR_7 - PIR Motion Detection
+### 7. ESP32_SEN_15335 - PIR Motion Detection
 **Status:** ✅ Complete  
 **Hardware:** SparkFun Thing Plus ESP32-S3 + SEN-15335 (EKMC4607112K)  
 **Features:**
@@ -139,7 +140,7 @@ pio run -t upload
 
 **Quick Start:**
 ```bash
-cd SparkFun_PIR_7
+cd ESP32_SEN_15335
 pio run -t upload
 ```
 
@@ -160,7 +161,7 @@ cd ESP32_MultiSensor_SFTP
 pio run -t upload
 ```
 
-## �️ Hardware Requirements
+## 🛠️ Hardware Requirements
 
 ### Development Boards
 - **Adafruit ESP32-S3 Reverse TFT Feather** - Projects 1-4
@@ -217,6 +218,12 @@ Each project supports optional WiFi connectivity:
 2. **Configure credentials:** Update `ssid` and `password` variables
 3. **Connection behavior:** Limited retry attempts, no auto-reconnect
 4. **Data handling:** Local processing only (no external data transmission)
+
+**Current WiFi Configuration:**
+```cpp
+const char* ssid = "Reddy";
+const char* password = "12345678";
+```
 
 ## 📊 Data Collection Philosophy
 
@@ -276,7 +283,7 @@ All projects use the plug-and-play Qwiic/STEMMA QT system:
 ```
 
 ### Naming Conventions
-- **Projects:** `ESP32_[SensorType]_[Number]` or `SparkFun_[Type]_[Number]`
+- **Projects:** `ESP32_[SensorType]` or `ESP32_SEN_[Model]`
 - **Functions:** `camelCase`
 - **Constants:** `UPPER_SNAKE_CASE`
 - **Variables:** `snake_case`
@@ -285,14 +292,14 @@ All projects use the plug-and-play Qwiic/STEMMA QT system:
 
 | Project | Temp | Motion | Compass | Air Quality | Proximity | PIR |
 |---------|------|--------|---------|-------------|-----------|-----|
-| 1. MCP9808 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| 2. MPU6050 | ✅ | ✅ (6-axis) | ❌ | ❌ | ❌ | ❌ |
-| 3. LSM9DS1 | ✅ | ✅ (9-axis) | ✅ | ❌ | ❌ | ❌ |
-| 4. Multi-AF | ✅ | ✅ (both) | ✅ | ❌ | ❌ | ❌ |
-| 5. Environmental | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| 6. Proximity | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
-| 7. PIR | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| 8. Multi-SFTP | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| ESP32_MCP9808_AF | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| ESP32_MPU6050 | ✅ | ✅ (6-axis) | ❌ | ❌ | ❌ | ❌ |
+| ESP32_LSM9DS1_AF | ✅ | ✅ (9-axis) | ✅ | ❌ | ❌ | ❌ |
+| ESP32_MultiSensor_AF | ✅ | ✅ (both) | ✅ | ❌ | ❌ | ❌ |
+| ESP32_SEN_15219 | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| ESP32_SEN_18345 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| ESP32_SEN_15335 | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| ESP32_MultiSensor_SFTP | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
 
 ## 🐛 Troubleshooting
 
@@ -309,19 +316,20 @@ All projects use the plug-and-play Qwiic/STEMMA QT system:
 
 ## 📈 Development Status
 
-### Completed (8/8 Projects)
-- ✅ **ESP32_Temp_MCP9808_1**: Temperature monitoring
-- ✅ **ESP32_MPU6050_2**: 6-axis motion detection
-- ✅ **ESP32_LSM9DS1_3**: 9-axis motion + compass
-- ✅ **ESP32_MultiSensor_4**: Combined Adafruit sensors
-- ✅ **SparkFun_Environmental_5**: Air quality + environmental
-- ✅ **SparkFun_Proximity_6**: Proximity + ambient light
-- ✅ **SparkFun_PIR_7**: PIR motion detection
+### Completed (8 Projects + 1 Variant)
+- ✅ **ESP32_Temp**: Temperature monitoring
+- ✅ **ESP32_MCP9808_AF**: Temperature monitoring (Adafruit)
+- ✅ **ESP32_MPU6050**: 6-axis motion detection
+- ✅ **ESP32_LSM9DS1_AF**: 9-axis motion + compass
+- ✅ **ESP32_MultiSensor_AF**: Combined Adafruit sensors
+- ✅ **ESP32_SEN_15219**: Air quality + environmental (SparkFun)
+- ✅ **ESP32_SEN_18345**: Proximity + ambient light (SparkFun)
+- ✅ **ESP32_SEN_15335**: PIR motion detection (SparkFun)
 - ✅ **ESP32_MultiSensor_SFTP**: Combined SparkFun sensors
 
 ### Features Implemented
-- ✅ Single sensor projects (1-3, 5-7)
-- ✅ Multi-sensor systems (4, 8)
+- ✅ Single sensor projects
+- ✅ Multi-sensor systems
 - ✅ TFT display support (Adafruit projects)
 - ✅ Serial logging (all projects)
 - ✅ WiFi connectivity (optional)
@@ -381,13 +389,13 @@ For questions, issues, or suggestions, please create an issue in the repository.
 ## 💡 Getting Started Guide
 
 ### For Beginners
-1. **Start with Project 1** (ESP32_Temp_MCP9808_1) - Simplest setup
+1. **Start with ESP32_MCP9808_AF** - Simplest temperature monitoring
 2. **Learn I2C basics** - Understand sensor communication
-3. **Try Project 2 or 3** - Add motion sensing
-4. **Explore Project 5** - Add air quality monitoring
+3. **Try ESP32_MPU6050** - Add motion sensing
+4. **Explore ESP32_SEN_15219** - Add air quality monitoring
 
 ### For Advanced Users
-1. **Jump to Project 4 or 8** - Multi-sensor systems
+1. **Jump to Multi-Sensor Projects** - Complex systems
 2. **Customize sensor configurations** - Optimize for your needs
 3. **Implement data fusion** - Combine sensor data
 4. **Add data logging** - Store historical data
@@ -403,4 +411,4 @@ For questions, issues, or suggestions, please create an issue in the repository.
 
 **Last Updated:** November 2025  
 **Version:** 2.0.0  
-**Status:** Complete - 8 Projects Operational
+**Status:** Complete - 9 Project Variants Operational
